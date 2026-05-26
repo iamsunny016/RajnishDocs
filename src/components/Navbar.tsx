@@ -40,7 +40,7 @@ export default function Navbar() {
           {/* Hamburger (Mobile) */}
           <button
             onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-slate-200/20 dark:hover:bg-slate-800/40 text-slate-600 dark:text-slate-300 focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="lg:hidden p-2 rounded-lg hover:bg-slate-200/20 dark:hover:bg-slate-800/40 text-slate-600 dark:text-slate-300 focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
             aria-label="Toggle navigation menu"
           >
             {mobileSidebarOpen ? (
@@ -65,12 +65,12 @@ export default function Navbar() {
           {/* Search Trigger */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-200/20 dark:bg-slate-800/30 hover:bg-slate-200/40 dark:hover:bg-slate-800/60 border border-slate-200/10 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-all font-sans text-sm md:w-48 text-left min-w-[44px] min-h-[44px] justify-center md:justify-start"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-200/20 dark:bg-slate-800/30 hover:bg-slate-200/40 dark:hover:bg-slate-800/60 border border-slate-200/10 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-all font-sans text-sm md:w-48 text-left min-w-[44px] min-h-[44px] justify-center md:justify-start"
             aria-label="Search documentation"
           >
             <Search className="w-4 h-4" />
             <span className="hidden md:inline flex-1 text-xs">Search docs...</span>
-            <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded border border-slate-200/20 bg-slate-800/30 text-[10px] font-medium font-mono text-slate-400">
+            <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded border border-slate-300 dark:border-slate-200/15 bg-slate-200/60 dark:bg-slate-800/40 text-[10px] font-semibold font-mono text-slate-600 dark:text-slate-400">
               ⌘K
             </kbd>
           </button>

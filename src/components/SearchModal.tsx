@@ -123,24 +123,26 @@ export default function SearchModal() {
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl glass-panel shadow-2xl border border-violet-500/20 max-h-[80vh] flex flex-col transition-all transform scale-100 z-10">
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl glass-panel shadow-2xl border border-slate-200 dark:border-violet-500/20 max-h-[80vh] flex flex-col transition-all transform scale-100 z-10">
         {/* Search Header */}
-        <div className="flex items-center px-4 py-4 border-b border-slate-200/10 gap-3">
-          <Search className="w-5 h-5 text-violet-400 shrink-0" />
+        <div className="flex items-center px-4 py-4 border-b border-slate-200 dark:border-slate-200/10 gap-3">
+          <Search className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
-            className="w-full bg-transparent border-0 text-slate-800 dark:text-slate-100 focus:outline-none placeholder-slate-400 text-lg font-sans"
+            className="w-full bg-transparent border-0 text-slate-800 dark:text-slate-100 focus:outline-none placeholder-slate-400 dark:placeholder-slate-500 text-lg font-sans"
             placeholder="Search across all Mac coding guides..."
+            aria-label="Search across all Mac coding guides"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200/20 bg-slate-800/50 text-[11px] font-medium text-slate-400 font-mono">
+          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-200/20 bg-slate-100 dark:bg-slate-800/50 text-[11px] font-medium text-slate-600 dark:text-slate-400 font-mono">
             ESC
           </kbd>
           <button
             onClick={() => setSearchOpen(false)}
-            className="p-1 rounded-lg hover:bg-slate-800/40 text-slate-400 hover:text-slate-100 transition-colors"
+            className="p-1 rounded-lg hover:bg-slate-200/50 dark:hover:bg-slate-800/40 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center"
+            aria-label="Close search"
           >
             <X className="w-5 h-5" />
           </button>
@@ -149,28 +151,28 @@ export default function SearchModal() {
         {/* Results Container */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {query.trim() === "" ? (
-            <div className="py-12 text-center text-slate-400">
-              <BookOpen className="w-12 h-12 text-slate-500 mx-auto mb-3 floating-element" />
-              <p className="font-heading text-lg font-medium text-slate-300">
+            <div className="py-12 text-center">
+              <BookOpen className="w-12 h-12 text-slate-400 dark:text-slate-500 mx-auto mb-3 floating-element" />
+              <p className="font-heading text-lg font-bold text-slate-800 dark:text-slate-300">
                 Search RajnishDocs
               </p>
-              <p className="text-sm mt-1">
+              <p className="text-sm mt-1 text-slate-500 dark:text-slate-400">
                 Type commands, keybinds, or concepts. Mac-first only.
               </p>
             </div>
           ) : results.length === 0 ? (
-            <div className="py-12 text-center text-slate-400">
+            <div className="py-12 text-center">
               <span className="text-4xl">🔍</span>
-              <p className="font-heading text-lg font-medium text-slate-300 mt-3">
+              <p className="font-heading text-lg font-bold text-slate-800 dark:text-slate-300 mt-3">
                 No results for &ldquo;{query}&rdquo;
               </p>
-              <p className="text-sm mt-1">
+              <p className="text-sm mt-1 text-slate-500 dark:text-slate-400">
                 Try searching for Brew, Xcode, Python, Git commit, or C++ cout.
               </p>
             </div>
           ) : (
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-violet-400 uppercase tracking-wider px-1">
+              <p className="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider px-1">
                 Found {results.length} results
               </p>
               {results.map(({ course, lesson, matchText }, index) => (
@@ -178,29 +180,29 @@ export default function SearchModal() {
                   key={`${course.id}-${lesson.id}-${index}`}
                   href={`/learn/${course.id}/${lesson.id}`}
                   onClick={() => setSearchOpen(false)}
-                  className="flex items-start p-3.5 rounded-xl hover:bg-slate-200/10 dark:hover:bg-slate-800/50 border border-transparent hover:border-violet-500/20 transition-all group"
+                  className="flex items-start p-3.5 rounded-xl hover:bg-slate-200/40 dark:hover:bg-slate-800/50 border border-transparent hover:border-violet-500/20 transition-all group"
                 >
-                  <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400 mr-3 mt-1 group-hover:scale-110 transition-transform">
+                  <div className="p-2 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 mr-3 mt-1 group-hover:scale-110 transition-transform">
                     <span className="text-lg">{course.emoji}</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center flex-wrap gap-2 mb-0.5">
-                      <span className="text-xs font-semibold text-cyan-400 dark:text-cyan-400">
+                      <span className="text-xs font-semibold text-cyan-600 dark:text-cyan-400">
                         {course.name}
                       </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400">•</span>
+                      <span className="text-xs text-slate-400 dark:text-slate-500">•</span>
                       <span className="text-xs text-slate-500 dark:text-slate-400">
                         {lesson.readingTime}
                       </span>
                     </div>
-                    <h4 className="font-heading text-base font-semibold text-slate-800 dark:text-slate-100 group-hover:text-violet-400 transition-colors">
+                    <h4 className="font-heading text-base font-semibold text-slate-800 dark:text-slate-100 group-hover:text-violet-600 dark:group-hover:text-cyan-400 transition-colors">
                       {lesson.title}
                     </h4>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono line-clamp-1">
                       {matchText}
                     </p>
                   </div>
-                  <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-violet-400 ml-2 self-center transition-all transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-violet-600 dark:group-hover:text-violet-400 ml-2 self-center transition-all transform group-hover:translate-x-1" />
                 </Link>
               ))}
             </div>

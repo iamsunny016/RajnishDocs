@@ -25,6 +25,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${cleanTitle} | ${course.name} - RajnishDocs `,
     description: `Learn ${cleanTitle} inside the ${course.name} course. RajnishDocs makes coding simple, fun, and easy for beginners on Mac.`,
+    alternates: {
+      canonical: `/learn/${params.courseId}/${params.lessonId}`,
+    },
+    openGraph: {
+      title: `${cleanTitle} | ${course.name} - RajnishDocs `,
+      description: `Learn ${cleanTitle} inside the ${course.name} course. RajnishDocs makes coding simple, fun, and easy for beginners on Mac.`,
+      url: `/learn/${params.courseId}/${params.lessonId}`,
+      siteName: "RajnishDocs",
+      locale: "en_US",
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cleanTitle} | ${course.name} - RajnishDocs `,
+      description: `Learn ${cleanTitle} inside the ${course.name} course. RajnishDocs makes coding simple, fun, and easy for beginners on Mac.`,
+    },
   };
 }
 

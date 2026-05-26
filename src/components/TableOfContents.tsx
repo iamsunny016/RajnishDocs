@@ -89,10 +89,10 @@ export default function TableOfContents({
 
   if (headings.length === 0) return null;
 
-  // 1. MOBILE ACCORDION (inside content area, visible on mobile only)
+  // 1. MOBILE ACCORDION (inside content area, visible on mobile & tablet)
   if (isMobileAccordion) {
     return (
-      <div className="md:hidden my-6 border border-slate-200/10 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-200/20 dark:bg-slate-900/30">
+      <div className="lg:hidden my-6 border border-slate-200/10 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-200/20 dark:bg-slate-900/30">
         <button
           onClick={() => setMobileExpanded(!mobileExpanded)}
           className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200/30 dark:hover:bg-slate-800/40 transition-colors min-h-[44px]"
@@ -113,7 +113,7 @@ export default function TableOfContents({
                 className={`text-left text-xs py-1.5 hover:text-violet-500 dark:hover:text-cyan-400 transition-colors min-h-[32px] ${
                   activeId === heading.id
                     ? "text-violet-600 dark:text-cyan-400 font-bold"
-                    : "text-slate-500 dark:text-slate-400"
+                    : "text-slate-600 dark:text-slate-400"
                 }`}
               >
                 {heading.text}
@@ -141,7 +141,7 @@ export default function TableOfContents({
               className={`text-left leading-normal transition-all hover:translate-x-0.5 ${
                 isActive
                   ? "text-violet-600 dark:text-cyan-400 font-bold border-l-2 border-violet-500 dark:border-cyan-400 pl-2 -ml-2"
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
               }`}
             >
               {heading.text}

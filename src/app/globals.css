@@ -78,22 +78,32 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradient-bg 8s linear infinite;
-  will-change: background-position;
 }
 
 .animated-hero-bg {
-  background: linear-gradient(-45deg, #ede9fe, #e2e8f0, #ecfeff, #ede9fe);
+  background: linear-gradient(-45deg, #e0e7ff, #fae8ff, #e0f2fe, #e0e7ff);
   background-size: 400% 400%;
-  animation: gradient-bg 15s ease infinite;
-  will-change: background-position;
+  transform: translate3d(0,0,0);
+  backface-visibility: hidden;
 }
 
 .dark .animated-hero-bg {
   background: linear-gradient(-45deg, #1e1b4b, #0f172a, #083344, #1e1b4b);
   background-size: 400% 400%;
-  animation: gradient-bg 15s ease infinite;
-  will-change: background-position;
+  transform: translate3d(0,0,0);
+  backface-visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .animated-gradient-text {
+    animation: gradient-bg 8s linear infinite;
+    will-change: background-position;
+  }
+  .animated-hero-bg,
+  .dark .animated-hero-bg {
+    animation: gradient-bg 15s ease infinite;
+    will-change: background-position;
+  }
 }
 
 /* Floating animation */
@@ -107,6 +117,12 @@ body {
   animation: float 6s ease-in-out infinite;
   will-change: transform;
   contain: layout style;
+}
+
+/* Below-the-fold lazy rendering optimization */
+.below-the-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
 }
 
 /* Disable all animations for users who prefer reduced motion */

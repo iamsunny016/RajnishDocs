@@ -5,6 +5,7 @@ import { coursesData } from "../data/courses";
 import { ArrowRight, CheckCircle2, Star, BookOpen } from "lucide-react";
 import BookLogo from "../components/BookLogo";
 import AppleLogo from "../components/AppleLogo";
+import HeroSection from "../components/HeroSection";
 
 export const metadata: Metadata = {
   title: "RajnishDocs - Docs You'll Actually Enjoy Reading 🚀 ",
@@ -12,63 +13,56 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "RajnishDocs",
+    "url": "https://rajnish-docs.vercel.app",
+    "description": "Learn coding so simply, even a 6th grader gets it! Mac-friendly programming guides written for complete beginners by Rajnish Kumar.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://rajnish-docs.vercel.app/learn/html-basics/what-is-html?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": coursesData.map((course, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Course",
+        "name": course.name,
+        "description": course.shortDesc,
+        "provider": {
+          "@type": "Organization",
+          "name": "RajnishDocs",
+          "sameAs": "https://rajnish-docs.vercel.app"
+        }
+      }
+    }))
+  };
+
   return (
     <div className="relative overflow-hidden min-h-screen">
-      {/* Animated Hero Background */}
-      <div className="absolute inset-0 animated-hero-bg opacity-40 dark:opacity-30 -z-10" />
+      {/* Structured SEO Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+      />
+      {/* Animated Hero Background & Decorative Glows */}
+      <div className="absolute inset-0 animated-hero-bg opacity-85 dark:opacity-30 -z-10 transition-opacity duration-300" />
+      <div className="absolute top-[10%] left-[5%] w-[35vw] h-[35vw] rounded-full bg-violet-300/35 dark:bg-violet-600/10 blur-[130px] -z-10 pointer-events-none" />
+      <div className="absolute top-[15%] right-[5%] w-[30vw] h-[30vw] rounded-full bg-cyan-200/40 dark:bg-cyan-600/10 blur-[120px] -z-10 pointer-events-none" />
 
       {/* Hero Section */}
-      <section className="relative px-4 pt-12 pb-16 md:pt-20 md:pb-24 max-w-[1400px] mx-auto text-center">
-        {/* Floating background decorative snippets (Hidden on Mobile) */}
-        <div className="hidden lg:block absolute left-10 top-20 opacity-30 select-none pointer-events-none text-left font-mono text-sm bg-slate-950/85 dark:bg-slate-900/40 text-slate-200 dark:text-cyan-400 p-4 rounded-xl border border-slate-200 dark:border-white/5 backdrop-blur-sm floating-element shadow-xl">
-          <p className="text-violet-500 dark:text-violet-400"># Install Git via Brew</p>
-          <p>brew install git</p>
-          <p className="text-emerald-500 dark:text-emerald-400">git --version</p>
-        </div>
-        <div className="hidden lg:block absolute right-10 top-24 opacity-30 select-none pointer-events-none text-left font-mono text-sm bg-slate-950/85 dark:bg-slate-900/40 text-slate-200 dark:text-purple-400 p-4 rounded-xl border border-slate-200 dark:border-white/5 backdrop-blur-sm floating-element shadow-xl" style={{ animationDelay: "2s" }}>
-          <p className="text-slate-400">def greet_mac(user):</p>
-          <p className="flex items-center gap-0.5">  print(f&ldquo;Hello {`{user}`} <AppleLogo className="w-3.5 h-3.5 text-slate-200 inline-block align-middle" />&rdquo;)</p>
-          <p className="text-cyan-500 dark:text-cyan-400">greet_mac(&ldquo;Rajnish&rdquo;)</p>
-        </div>
-        <div className="hidden xl:block absolute left-16 bottom-10 opacity-20 select-none pointer-events-none text-left font-mono text-xs bg-slate-950/85 dark:bg-slate-900/40 text-slate-200 dark:text-emerald-400 p-4 rounded-xl border border-slate-200 dark:border-white/5 backdrop-blur-sm floating-element shadow-xl" style={{ animationDelay: "4s" }}>
-          <p className="text-violet-500 dark:text-violet-400">#include &lt;iostream&gt;</p>
-          <p>int main() &#123;</p>
-          <p>    std::cout &lt;&lt; &ldquo;C++ Speed!&rdquo;;</p>
-          <p>&#125;</p>
-        </div>
-
-        {/* Hero Content */}
-        <div className="max-w-3xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 dark:bg-violet-500/15 border border-violet-500/30 text-violet-700 dark:text-violet-300 font-sans text-xs md:text-sm font-semibold tracking-wider uppercase mb-2">
-            <AppleLogo className="w-4 h-4 text-violet-600 dark:text-violet-400" /> Mac Only Programming Guides
-          </div>
-          
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.1] tracking-tight">
-            Learn Coding. <br className="hidden sm:inline" />
-            <span className="animated-gradient-text">For Real This Time. 🚀</span>
-          </h1>
-
-          <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg md:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
-            RajnishDocs makes programming simple, fun, and easy to understand. Written specifically for <strong className="font-bold text-slate-900 dark:text-white">Mac users</strong> with real-world analogies. Designed for complete beginners.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link
-              href="/learn/html-basics/what-is-html"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-violet-600 text-white font-heading font-bold text-base md:text-lg shadow-[0_0_20px_rgba(124,58,237,0.4)] hover:bg-violet-500 hover:shadow-[0_0_30px_rgba(124,58,237,0.6)] hover:scale-105 active:scale-95 transition-all text-center"
-            >
-              Start Learning →
-            </Link>
-            <a
-              href="#courses-grid"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 border border-slate-300 dark:border-slate-200/10 hover:border-violet-500/50 hover:bg-slate-200/10 dark:hover:bg-slate-800/30 text-slate-800 dark:text-slate-100 font-heading font-semibold text-base md:text-lg transition-all text-center"
-            >
-              Browse Topics
-            </a>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* Stats Bar */}
       <section className="border-y border-slate-200/10 bg-slate-200/5 dark:bg-slate-950/20 py-6 text-center backdrop-blur-sm">
@@ -92,37 +86,37 @@ export default function HomePage() {
       </section>
 
       {/* Course Cards Grid */}
-      <section id="courses-grid" className="px-4 py-16 md:py-24 max-w-[1400px] mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Choose Your First Quest 🗺️
+      <section id="courses-grid" className="px-4 py-16 md:py-24 max-w-[1400px] mx-auto below-the-fold">
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Choose Your First Quest
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
+          <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base px-4">
             Start from absolute zero. Click a course and build your skills block-by-block.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {coursesData.map((course) => {
             const firstLessonId = course.lessons[0]?.id || "intro";
             return (
               <div
                 key={course.id}
-                className="p-[1.5px] rounded-2xl bg-gradient-to-br from-violet-600/30 via-cyan-500/30 to-emerald-500/20 hover:from-violet-600 hover:via-cyan-400 hover:to-emerald-500 hover:shadow-[0_0_30px_rgba(124,58,237,0.25)] hover:-translate-y-1 transition-all duration-300 group"
+                className="p-[1.5px] rounded-2xl bg-gradient-to-br from-violet-600/30 via-cyan-500/30 to-emerald-500/20 hover:from-violet-600 hover:via-cyan-400 hover:to-emerald-500 hover:shadow-[0_12px_40px_rgba(124,58,237,0.18)] dark:hover:shadow-[0_0_30px_rgba(124,58,237,0.25)] hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-full h-full rounded-[15px] bg-[#f8fafc]/90 dark:bg-[#0a0a1a]/95 backdrop-blur-lg p-6 md:p-8 flex flex-col justify-between min-h-[300px]">
+                <div className="w-full h-full rounded-[15px] bg-white/95 dark:bg-[#0a0a1a]/95 backdrop-blur-lg p-8 flex flex-col justify-between min-h-[300px]">
                   <div>
                     {/* Large Icon with gradient */}
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-violet-600/20 to-cyan-500/20 border border-violet-500/20 flex items-center justify-center text-3xl shadow-inner mb-6">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-violet-600/20 to-cyan-500/20 border border-violet-500/20 flex items-center justify-center text-3xl shadow-inner mb-6 select-none">
                       {course.emoji}
                     </div>
 
                     {/* Course name & diff badge */}
-                    <div className="flex items-center justify-between gap-4 mb-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                    <div className="flex items-center justify-between gap-4 mb-3">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
                         {course.difficulty}
                       </span>
-                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                      <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                         <BookOpen className="w-3.5 h-3.5" /> {course.lessonCount} Lessons
                       </span>
                     </div>
@@ -138,7 +132,8 @@ export default function HomePage() {
 
                   <Link
                     href={`/learn/${course.id}/${firstLessonId}`}
-                    className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-violet-600/10 hover:bg-violet-600 text-violet-700 dark:text-violet-300 hover:text-white font-heading font-semibold text-sm transition-all group/btn border border-violet-500/20 hover:border-transparent min-h-[44px]"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-violet-600/10 hover:bg-violet-600 text-violet-750 dark:text-violet-300 hover:text-white font-heading font-bold text-sm hover:scale-[1.02] active:scale-95 transition-all group/btn border border-violet-500/20 hover:border-transparent min-h-[44px] focus-visible:ring-2 focus-visible:ring-violet-500 focus:outline-none"
+                    aria-label={`Start course: ${course.name}`}
                   >
                     Start Course
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform transform group-hover/btn:translate-x-1" />
@@ -151,12 +146,12 @@ export default function HomePage() {
       </section>
 
       {/* Why RajnishDocs Section */}
-      <section className="border-t border-slate-200/10 px-4 py-16 md:py-24 max-w-[1400px] mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
+      <section className="border-t border-slate-200/10 px-4 py-16 md:py-24 max-w-[1400px] mx-auto below-the-fold">
+        <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Why RajnishDocs? 🤔
           </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
+          <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base px-4">
             We tossed the textbook in the bin. Here is what we offer instead:
           </p>
         </div>
@@ -164,8 +159,8 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* Mac First */}
-          <div className="p-6 md:p-8 rounded-2xl glass-panel border border-slate-200/10 hover:border-violet-500/20 transition-all flex flex-col items-center text-center space-y-4 group">
-            <div className="p-4 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+          <div className="p-8 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:border-violet-500/25 transition-all flex flex-col items-center text-center space-y-4 group shadow-sm hover:shadow-md">
+            <div className="p-4 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform select-none">
               <AppleLogo className="w-8 h-8" />
             </div>
             <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white">
@@ -177,8 +172,8 @@ export default function HomePage() {
           </div>
 
           {/* Beginner First */}
-          <div className="p-6 md:p-8 rounded-2xl glass-panel border border-slate-200/10 hover:border-cyan-500/20 transition-all flex flex-col items-center text-center space-y-4 group">
-            <div className="p-4 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
+          <div className="p-8 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:border-cyan-500/25 transition-all flex flex-col items-center text-center space-y-4 group shadow-sm hover:shadow-md">
+            <div className="p-4 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform select-none">
               <Star className="w-8 h-8" />
             </div>
             <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white">
@@ -190,8 +185,8 @@ export default function HomePage() {
           </div>
 
           {/* Complete */}
-          <div className="p-6 md:p-8 rounded-2xl glass-panel border border-slate-200/10 hover:border-emerald-500/20 transition-all flex flex-col items-center text-center space-y-4 group">
-            <div className="p-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+          <div className="p-8 rounded-2xl glass-panel border border-slate-200/80 dark:border-white/5 hover:border-emerald-500/25 transition-all flex flex-col items-center text-center space-y-4 group shadow-sm hover:shadow-md">
+            <div className="p-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform select-none">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white">
@@ -206,7 +201,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/10 py-12 px-4 text-center text-sm text-slate-500 dark:text-slate-400">
+      <footer className="border-t border-slate-200/10 py-12 px-4 text-center text-sm text-slate-500 dark:text-slate-400 below-the-fold">
         <div className="flex items-center justify-center gap-2 mb-2 group select-none">
           <BookLogo className="w-6 h-6" />
           <span className="font-heading font-bold text-slate-700 dark:text-slate-300">

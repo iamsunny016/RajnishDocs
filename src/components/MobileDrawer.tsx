@@ -100,7 +100,7 @@ export default function MobileDrawer() {
   if (!mobileSidebarOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden flex">
+    <div className="fixed inset-0 z-50 lg:hidden flex">
       {/* Backdrop click to close */}
       <div
         className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"

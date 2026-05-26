@@ -155,7 +155,7 @@ export default function Sidebar() {
                       className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs md:text-sm transition-all min-h-[40px] ${
                         isActiveLesson
                           ? "bg-violet-500/10 border-l-2 border-violet-500 text-violet-700 dark:text-cyan-400 font-semibold shadow-[0_0_15px_rgba(124,58,237,0.1)]"
-                          : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-200/10 dark:hover:bg-slate-800/20"
+                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/10 dark:hover:bg-slate-800/20"
                       }`}
                     >
                       <span className="truncate leading-normal">{replaceAppleEmoji(lesson.title)}</span>
@@ -174,54 +174,8 @@ export default function Sidebar() {
   );
 
   return (
-    <>
-      {/* 1. DESKTOP SIDEBAR (Visible only on screens > 1024px) */}
-      <aside className="hidden lg:block w-[280px] shrink-0 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-4 border-r border-slate-200/10 custom-sidebar">
-        {renderSidebarContent()}
-      </aside>
-
-      {/* 2. TABLET COLLAPSED SIDEBAR (Visible only on screens 768px - 1024px) */}
-      <aside className="hidden md:block lg:hidden w-20 shrink-0 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto border-r border-slate-200/10 flex flex-col items-center py-2 space-y-4">
-        {coursesData.map((course) => {
-          const isActive = activeCourseId === course.id;
-          const { pct } = getCourseProgress(course);
-          const firstLessonId = course.lessons[0]?.id || "intro";
-
-          return (
-            <div key={course.id} className="relative group flex flex-col items-center">
-              <Link
-                href={`/learn/${course.id}/${firstLessonId}`}
-                className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl transition-all border ${
-                  isActive
-                    ? "bg-violet-600/10 border-violet-500 text-violet-400 shadow-[0_0_15px_rgba(124,58,237,0.3)]"
-                    : "bg-slate-200/50 dark:bg-slate-800/40 border-slate-200/10 hover:bg-slate-200/80 dark:hover:bg-slate-800/80 text-slate-400 hover:scale-105"
-                }`}
-              >
-                {course.emoji}
-                {/* Circular indicator for tablet progress */}
-                {pct > 0 && (
-                  <div
-                    className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border border-slate-900 text-[8px] font-bold text-white flex items-center justify-center shadow-md font-mono"
-                    title={`${pct}% completed`}
-                  >
-                    ✓
-                  </div>
-                )}
-              </Link>
-
-              {/* Tooltip on hover */}
-              <div className="absolute left-16 top-1/2 -translate-y-1/2 w-48 scale-0 group-hover:scale-100 transition-all origin-left duration-200 bg-slate-950/95 border border-slate-800 rounded-xl p-3 text-xs shadow-2xl z-50 text-slate-200 pointer-events-none">
-                <p className="font-bold text-cyan-400 mb-1">{course.name}</p>
-                <p className="text-slate-400 leading-normal mb-1.5">{course.shortDesc}</p>
-                <div className="flex items-center justify-between text-[9px] font-bold text-slate-500">
-                  <span>{course.difficulty}</span>
-                  <span>{pct}% Done</span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </aside>
-    </>
+    <aside className="hidden lg:block w-[280px] shrink-0 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-4 border-r border-slate-200/10 custom-sidebar">
+      {renderSidebarContent()}
+    </aside>
   );
 }
